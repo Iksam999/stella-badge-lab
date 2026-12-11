@@ -1,0 +1,9 @@
+{
+  "name": "stella-badge-lab",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}
