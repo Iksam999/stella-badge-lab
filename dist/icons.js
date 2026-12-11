@@ -1,5 +1,6 @@
 // Fixed view boxes avoid font-dependent glyph baselines and side bearings.
 const paths={
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7" r=".7" fill="currentColor" stroke="none"/>',
   chevronUp:'<path d="m6 15 6-6 6 6"/>',
   chevronDown:'<path d="m6 9 6 6 6-6"/>',

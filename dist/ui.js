@@ -7,6 +7,7 @@ import {icon} from './icons.js';
 const $=id=>document.getElementById(id),STORE='stella-badge-lab-v1';
 let state=createState(),view='selection',confirmAction=null,hideWarnings=false;
 try{state=startSession(JSON.parse(localStorage.getItem(STORE)));}catch{}
+let favoritesFirst=false;
 const character=()=>characters.find(c=>c.id===state.character)||characters[0];
 function save(){try{localStorage.setItem(STORE,JSON.stringify({version:2,data:state}));}catch{toast('자동 저장을 사용할 수 없습니다. 현재 화면에서는 계속 이용할 수 있어요.');}}
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3000);}
@@ -14,9 +15,12 @@ function modal(title,content,actions=''){$('modalContent').innerHTML=`<div class
 const elementFiles={'불':'Ignis','물':'Aqua','바람':'Ventus','땅':'Terra','빛':'Lux','어둠':'Umbra'};
 function elementIcon(element){return `<span class="element-icon element-${elementFiles[element]}" title="${element} 속성"><img src="assets/elements/${elementFiles[element]}.png" alt="${element} 속성" width="18" height="18"></span>`;}
 function renderCharacters(){
-  $('characterCount').textContent=characters.length+'명';
   const query=$('search').value.trim(),favorites=new Set(state.favorites);
-  $('characterList').innerHTML=sortedCharacters(state,query).map(c=>`<article class="character-card ${c.id}"><button class="character-select" data-char="${c.id}" aria-label="${c.name} 선택"><div class="character-portrait"><img src="${c.portrait}" alt="${c.name}" loading="lazy" decoding="async"></div><div class="character-card-body"><div><b>${c.name}</b>${elementIcon(c.element)}</div></div></button><button class="favorite-button ${favorites.has(c.id)?'active':''}" data-favorite="${c.id}" aria-pressed="${favorites.has(c.id)}" aria-label="${c.name} 즐겨찾기 ${favorites.has(c.id)?'해제':'추가'}" title="${c.name} 즐겨찾기 ${favorites.has(c.id)?'해제':'추가'}">${icon('star',favorites.has(c.id))}</button></article>`).join('')||'<div class="empty-search">검색 결과가 없습니다.</div>';
+  const visible=sortedCharacters({...state,favorites:favoritesFirst?state.favorites:[]},query);
+  $('characterCount').textContent=visible.length+'명';
+  $('favoriteFilterBtn').setAttribute('aria-pressed',String(favoritesFirst));
+  $('favoriteFilterBtn').innerHTML=icon('star',favoritesFirst)+'<span>즐겨찾기</span>';
+  $('characterList').innerHTML=visible.map(c=>`<article class="character-card ${c.id}"><button class="character-select" data-char="${c.id}" aria-label="${c.name} 선택"><div class="character-portrait"><img src="${c.portrait}" alt="${c.name}" loading="lazy" decoding="async"></div><div class="character-card-body"><div><b>${c.name}</b>${elementIcon(c.element)}</div></div></button><button class="favorite-button ${favorites.has(c.id)?'active':''}" data-favorite="${c.id}" aria-pressed="${favorites.has(c.id)}" aria-label="${c.name} 즐겨찾기 ${favorites.has(c.id)?'해제':'추가'}" title="${c.name} 즐겨찾기 ${favorites.has(c.id)?'해제':'추가'}">${icon('star',favorites.has(c.id))}</button></article>`).join('')||`<div class="empty-search">${query?'검색 결과가 없습니다.':'표시할 여행가가 없습니다.'}</div>`;
 }
 function renderAggregate(){
   const s=state.stats,num=n=>n.toLocaleString(),old=legacyUsage(state);
@@ -71,9 +75,11 @@ function settings(){
   $('settingsForm').onsubmit=e=>{e.preventDefault();const infinite=$('infinite').checked;if(!infinite){const f=new FormData(e.currentTarget);for(const id of Object.keys(state.wallet))state.wallet[id]=Number(f.get(id));}state.infinite=infinite;$('modal').close();render();toast('재화 설정을 저장했습니다.');};
 }
 
-$('characterList').onclick=e=>{const favorite=e.target.closest('[data-favorite]');if(favorite){toggleFavorite(state,favorite.dataset.favorite);save();renderCharacters();$('characterList').querySelector(`[data-favorite="${favorite.dataset.favorite}"]`)?.focus({preventScroll:true});return;}const target=e.target.closest('[data-char]');if(target){enterCharacter(state,target.dataset.char);view='refine';render();window.scrollTo({top:0});}};
+$('characterList').onclick=e=>{const favorite=e.target.closest('[data-favorite]');if(favorite){toggleFavorite(state,favorite.dataset.favorite);save();renderCharacters();($('characterList').querySelector(`[data-favorite="${favorite.dataset.favorite}"]`)||$('favoriteFilterBtn')).focus({preventScroll:true});return;}const target=e.target.closest('[data-char]');if(target){enterCharacter(state,target.dataset.char);view='refine';render();window.scrollTo({top:0});}};
 $('materialDetailsBtn').innerHTML=icon('info');
 document.querySelectorAll('[data-usage-toggle]').forEach(button=>{button.innerHTML=icon('chevronUp');button.setAttribute('aria-label','재화 사용량 접기');button.title='재화 사용량 접기';button.onclick=()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));button.innerHTML=icon(expanded?'chevronUp':'chevronDown');button.setAttribute('aria-label',expanded?'재화 사용량 접기':'재화 사용량 펼치기');button.title=button.getAttribute('aria-label');$(button.dataset.usageToggle).classList.toggle('is-collapsed',!expanded);};});
+$('searchIcon').innerHTML=icon('search');
+$('favoriteFilterBtn').onclick=()=>{favoritesFirst=!favoritesFirst;renderCharacters();};
 $('search').oninput=renderCharacters;$('backBtn').onclick=()=>{view='selection';render();window.scrollTo({top:0});};
 $('badgeTabs').onclick=e=>{const t=e.target.closest('[data-level]');if(t){state.level=Number(t.dataset.level);state.slot=selectedBadges(state).find(b=>b.level===state.level)?.slot??1;render();}};
 $('slotTabs').onclick=e=>{const t=e.target.closest('[data-slot]');if(t){state.slot=Number(t.dataset.slot);render();}};
