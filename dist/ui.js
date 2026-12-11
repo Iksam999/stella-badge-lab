@@ -8,6 +8,7 @@ const $=id=>document.getElementById(id),STORE='stella-badge-lab-v1';
 let state=createState(),view='selection',confirmAction=null,hideWarnings=false;
 try{state=startSession(JSON.parse(localStorage.getItem(STORE)));}catch{}
 let favoritesFirst=false;
+try{favoritesFirst=localStorage.getItem(STORE+'-favorites-first')==='true';}catch{}
 const character=()=>characters.find(c=>c.id===state.character)||characters[0];
 function save(){try{localStorage.setItem(STORE,JSON.stringify({version:2,data:state}));}catch{toast('자동 저장을 사용할 수 없습니다. 현재 화면에서는 계속 이용할 수 있어요.');}}
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3000);}
@@ -79,7 +80,7 @@ $('characterList').onclick=e=>{const favorite=e.target.closest('[data-favorite]'
 $('materialDetailsBtn').innerHTML=icon('info');
 document.querySelectorAll('[data-usage-toggle]').forEach(button=>{button.innerHTML=icon('chevronUp');button.setAttribute('aria-label','재화 사용량 접기');button.title='재화 사용량 접기';button.onclick=()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));button.innerHTML=icon(expanded?'chevronUp':'chevronDown');button.setAttribute('aria-label',expanded?'재화 사용량 접기':'재화 사용량 펼치기');button.title=button.getAttribute('aria-label');$(button.dataset.usageToggle).classList.toggle('is-collapsed',!expanded);};});
 $('searchIcon').innerHTML=icon('search');
-$('favoriteFilterBtn').onclick=()=>{favoritesFirst=!favoritesFirst;renderCharacters();};
+$('favoriteFilterBtn').onclick=()=>{favoritesFirst=!favoritesFirst;try{localStorage.setItem(STORE+'-favorites-first',String(favoritesFirst));}catch{toast('정렬 설정을 저장할 수 없습니다. 현재 화면에서는 계속 이용할 수 있어요.');}renderCharacters();};
 $('search').oninput=renderCharacters;$('backBtn').onclick=()=>{view='selection';render();window.scrollTo({top:0});};
 $('badgeTabs').onclick=e=>{const t=e.target.closest('[data-level]');if(t){state.level=Number(t.dataset.level);state.slot=selectedBadges(state).find(b=>b.level===state.level)?.slot??1;render();}};
 $('slotTabs').onclick=e=>{const t=e.target.closest('[data-slot]');if(t){state.slot=Number(t.dataset.slot);render();}};
