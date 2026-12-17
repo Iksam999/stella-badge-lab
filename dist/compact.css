@@ -274,3 +274,100 @@ dialog:has(.usage-details-scroll){max-height:calc(100dvh - 32px);overflow:hidden
  .selection-toolbar .search{flex:1 1 100%;max-width:none}
  .favorite-filter{font-size:12px;min-height:32px;padding:5px 8px}
 }
+
+/* Compact mobile refinement rows, matching the selected-badge overview typography. */
+@media(max-width:720px){
+ .comparison-panel .options-header{min-height:22px;margin-bottom:6px}
+ .comparison-panel .options-header h2{font-size:14px}
+ .comparison-panel .option-block+.option-block{margin-top:12px}
+ .comparison-panel .option-list{gap:3px}
+ .comparison-panel .option-row{min-height:30px;padding:4px 6px;gap:4px;align-items:center}
+ .comparison-panel .option-description{display:flex;align-items:center;gap:4px;line-height:1.35}
+ .comparison-panel .option-category{display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:10px;line-height:1.2;padding:2px 4px;margin:0;vertical-align:baseline}
+ .comparison-panel .option-name{display:block;font-size:13px;line-height:1.35;min-width:0}
+ .comparison-panel .option-name small{font-size:10px;line-height:1.35}
+ .comparison-panel .option-value{font-size:14px;min-width:28px}
+ .comparison-panel .row-tools{gap:3px}
+ .comparison-panel .row-tools .mini-button{width:24px;height:20px;min-height:20px;padding:0}
+ .comparison-panel .row-tools .ui-icon{width:14px;height:14px}
+ .comparison-panel .retained-label{font-size:10px;min-width:0}
+ .comparison-panel .empty-options{height:96px;padding:10px;font-size:13px}
+ .comparison-panel .empty-options .empty-symbol{font-size:22px;margin-bottom:5px}
+ .comparison-panel .empty-options small{font-size:11px}
+}
+
+/* Reserve the same four-row footprint before mobile synthesis and refinement. */
+@media(max-width:720px){
+ .comparison-panel{padding-top:15px}
+ .comparison-panel .usage-heading{min-height:24px}
+ .comparison-panel .usage-heading h2{line-height:24px}
+ .comparison-panel .usage-heading .mobile-usage-toggle{width:24px;height:24px;min-height:24px;padding:2px}
+ #savedOptions>.empty-options{height:129px}
+ #pendingOptions>.empty-options{height:129px}
+ .comparison-panel .empty-options{gap:8px;line-height:1.5}
+ .comparison-panel .empty-options>span{font-size:22px;line-height:1;margin:0}
+}
+
+/* Tighten mobile vertical spacing while keeping option text and desktop sizing intact. */
+@media(max-width:720px){
+ .refine-view{padding-top:12px;padding-bottom:16px}
+ .refine-view .page-heading{margin-bottom:6px}
+ .refine-view .back-button{margin-bottom:5px}
+ .refine-view>.resource-status{padding:6px 0;margin-bottom:10px}
+ .refine-view .badge-selection{padding:12px;margin-bottom:10px}
+ .refine-view .badge-tab{padding:7px 4px}
+ .refine-view .slot-heading{margin:10px 0 6px}
+ .refine-view .slot-tab{padding:6px 0}
+ .refine-view .selected-badges-button{margin-top:8px;padding:7px 5px}
+ .comparison-panel{padding:12px}
+ .comparison-panel .usage-record:has(>.usage-body.is-collapsed){padding-bottom:8px;margin-bottom:8px}
+ .comparison-panel .options-header{margin-bottom:4px}
+ .comparison-panel .option-block+.option-block{margin-top:8px}
+ .refine-view .action-bar{padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px))}
+ .refine-view .action-bar>.select-badge-button,.refine-view .action-bar .action-buttons button{min-height:42px;padding:8px 4px}
+}
+
+/* Match mobile heading badges and expanded usage spacing to the option header gap. */
+@media(max-width:720px){
+ .comparison-panel .options-header h2{line-height:22px}
+ .comparison-panel #pendingTitle{display:flex;align-items:center;gap:6px}
+ .comparison-panel #newLabel{display:inline-flex;align-items:center;justify-content:center;height:22px;line-height:14px;padding:0 5px;margin:0}
+ .comparison-panel .usage-record>.usage-heading{margin-bottom:12px}
+ .comparison-panel .usage-record:has(>.usage-body.is-collapsed)>.usage-heading{margin-bottom:0}
+ .comparison-panel .usage-record .usage-strip{row-gap:14px}
+ .comparison-panel .usage-record .usage-strip>div{gap:4px}
+ .comparison-panel .usage-record .usage-strip>div>span{display:flex;align-items:center;min-height:24px}
+}
+
+/* Remove extra line-box space between mobile usage captions and their counts. */
+@media(max-width:720px){
+ .comparison-panel .usage-record .usage-strip>div>span{min-height:16px;line-height:16px}
+ .comparison-panel .usage-record .usage-strip .material-details-button{width:16px;height:16px;min-height:16px;padding:0;margin:0}
+ .comparison-panel .usage-record .usage-strip .material-details-button .ui-icon{width:14px;height:14px}
+ .comparison-panel .usage-record .usage-strip b{line-height:1}
+ .comparison-panel .usage-record .usage-strip b small{line-height:1}
+}
+
+/* Keep twelve pixels above and below the mobile reset action. */
+@media(max-width:720px){
+ .comparison-panel .usage-record .usage-strip>#resetBtn{margin:-2px 0 0}
+ .comparison-panel .usage-record:not(:has(>.usage-body.is-collapsed)){padding-bottom:12px}
+}
+
+/* Match the mobile aggregate usage card to the traveler usage card. */
+@media(max-width:720px){
+ .selection-usage{padding:12px}
+ .selection-usage>.usage-heading{align-items:center;min-height:24px;margin-bottom:12px}
+ .selection-usage>.usage-heading h2{font-size:16px;line-height:24px;margin:0}
+ .selection-usage .mobile-usage-toggle{width:24px;height:24px;min-height:24px;padding:2px}
+ .selection-usage:has(>.usage-body.is-collapsed)>.usage-heading{margin-bottom:0}
+ .selection-usage .usage-strip{gap:14px}
+ .selection-usage .usage-strip>div{gap:4px}
+ .selection-usage .usage-strip>div>span{display:flex;align-items:center;min-height:16px;font-size:13px;line-height:16px}
+ .selection-usage .usage-strip b{font-size:23px;line-height:1}
+ .selection-usage .usage-strip b small{line-height:1}
+ .selection-usage .usage-strip .material-details-button{width:16px;height:16px;min-height:16px;padding:0;margin:0}
+ .selection-usage .usage-strip .material-details-button .ui-icon{width:14px;height:14px}
+ .selection-usage .usage-reset{margin-top:12px}
+ .selection-usage #resetAllBtn{display:block;margin:0 0 0 auto;font-size:12px}
+}
