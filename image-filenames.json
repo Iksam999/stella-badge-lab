@@ -171,6 +171,10 @@
     {
       "name": "후유카",
       "file": "assets/portraits/fuyuka.webp"
+    },
+    {
+      "name": "나즈나(이브)",
+      "file": "assets/portraits/snowish_nazuna.webp"
     }
   ],
   "elements": {
